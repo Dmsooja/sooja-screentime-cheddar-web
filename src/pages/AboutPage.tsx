@@ -42,6 +42,7 @@ const OPEN_ROLES = [
 
 export default function AboutPage() {
   const [activeValue, setActiveValue] = useState(0)
+  const [missionSparkleFailed, setMissionSparkleFailed] = useState(false)
 
   useEffect(() => {
     document.title = 'About Cheddar'
@@ -88,7 +89,13 @@ export default function AboutPage() {
       </ThemeScope>
 
       <section className="figma-mission">
-        <img className="figma-mission__sparkle figma-mission__sparkle--left" src={ABOUT_ASSETS.sparkle} alt="" aria-hidden />
+        <div className="figma-mission__sparkle figma-mission__sparkle--left" data-node-id="56778:15794" aria-hidden>
+          {missionSparkleFailed ? (
+            <Icon name="sparkle" />
+          ) : (
+            <img src={ABOUT_ASSETS.sparkle} alt="" onError={() => setMissionSparkleFailed(true)} />
+          )}
+        </div>
         <img className="figma-mission__sparkle figma-mission__sparkle--top" src={ABOUT_ASSETS.sparkle} alt="" aria-hidden />
         <img className="figma-mission__sparkle figma-mission__sparkle--small" src={ABOUT_ASSETS.sparkle} alt="" aria-hidden />
         <div className="figma-mission__copy">
