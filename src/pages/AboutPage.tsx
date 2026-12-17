@@ -53,7 +53,7 @@ export default function AboutPage() {
         <img className="about-hero__wave" src={ABOUT_ASSETS.heroWave} alt="" aria-hidden />
         <MarketingNav tone="purple" />
         <div className="about-hero__content">
-          <h1>About Cheddar</h1>
+          <h1>About Cheddar!</h1>
           <div className="about-hero__controls">
             <IconButton
               icon="arrow-left"
